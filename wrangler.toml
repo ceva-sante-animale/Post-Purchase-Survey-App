@@ -1,0 +1,8 @@
+name = "feliway-survey-relay"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+BR_BASE_URL = "https://api.ceva.exponea.com"
+ALLOWED_SHOPS = "feliway-uk.myshopify.com,feliway.myshopify.com,feliway-de.myshopify.com,feliway-es.myshopify.com,feliway-it.myshopify.com,feliwayus.myshopify.com,dev02-eu-ceva.myshopify.com"
+# Secrets (do not commit): wrangler secret put SHOPIFY_API_KEY / SHOPIFY_API_SECRET / BR_PROJECT_TOKEN / BR_API_KEY_ID / BR_API_SECRET

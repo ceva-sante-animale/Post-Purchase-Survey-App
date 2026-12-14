@@ -1,0 +1,7 @@
+node_modules/
+.wrangler/
+__MACOSX/
+.DS_Store
+*.pkg
+.dev.vars
+.env

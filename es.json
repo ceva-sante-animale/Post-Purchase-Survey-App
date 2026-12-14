@@ -1,0 +1,51 @@
+{
+  "heading": "Ayúdanos a ayudar a más gatos",
+  "intro": "Tres preguntas rápidas sobre tu compra (opcional).",
+  "submit": "Enviar",
+  "error": "Lo sentimos, algo salió mal. Inténtalo de nuevo.",
+  "thanks_heading": "¡Gracias!",
+  "thanks_body": "Tus respuestas nos ayudan a apoyar a más gatos y a sus dueños.",
+  "motivation": {
+    "label": "¿Cuál fue el motivo principal de tu compra de FELIWAY?",
+    "options": {
+      "spraying_marking": "Marcaje con orina / pis fuera del arenero",
+      "aggression_between_pets": "Peleas o agresividad entre mascotas",
+      "multicat_tension": "Tensión entre mis gatos",
+      "hiding_anxious": "Mi gato se esconde o está ansioso",
+      "fireworks_noise": "Petardos o ruidos fuertes",
+      "moving_home": "Mudanza o cambios en casa",
+      "travel": "Viajes o trayectos en coche",
+      "vet_visit": "Visitas al veterinario",
+      "new_pet": "Llegada de una nueva mascota",
+      "scratching": "Arañazos en los muebles",
+      "other": "Otro"
+    }
+  },
+  "first_heard": {
+    "label": "¿Dónde oíste hablar de FELIWAY por PRIMERA vez?",
+    "options": {
+      "vet": "Veterinario",
+      "vet_staff": "Auxiliar o equipo de la clínica veterinaria",
+      "shelter": "Protectora o refugio",
+      "family_friend": "Familia o amigos",
+      "pet_shop_staff": "Personal de tienda de mascotas",
+      "internet_search": "Búsqueda en internet",
+      "amazon": "Amazon",
+      "ai_assistant": "Asistente de IA (p. ej. ChatGPT, Gemini)",
+      "facebook_instagram": "Facebook o Instagram",
+      "tiktok": "TikTok",
+      "youtube": "YouTube",
+      "tv": "Televisión",
+      "other": "Otro"
+    }
+  },
+  "pets": {
+    "label": "¿Qué mascotas tienes en casa?",
+    "options": {
+      "one_cat": "1 gato, sin perro",
+      "one_cat_dog": "1 gato y perro(s)",
+      "multi_cat": "2 o más gatos, sin perro",
+      "multi_cat_dog": "2 o más gatos y perro(s)"
+    }
+  }
+}

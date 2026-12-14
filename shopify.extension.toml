@@ -1,0 +1,31 @@
+# FELIWAY post-purchase survey – Thank you page block
+api_version = "2025-10"
+
+[[extensions]]
+name = "FELIWAY post-purchase survey"
+handle = "feliway-post-purchase-survey"
+type = "ui_extension"
+
+[[extensions.targeting]]
+module = "./src/Survey.jsx"
+target = "purchase.thank-you.block.render"
+
+[extensions.capabilities]
+# Needed to send answers to the relay. Request "network access" for the app
+# in the Partner Dashboard / Dev Dashboard before deploying.
+network_access = true
+api_access = false
+
+# Merchant-editable settings in the checkout and accounts editor (one per store)
+[extensions.settings]
+  [[extensions.settings.fields]]
+  key = "relay_url"
+  type = "single_line_text_field"
+  name = "Survey relay URL"
+  description = "https://<your-relay>/survey"
+
+  [[extensions.settings.fields]]
+  key = "market"
+  type = "single_line_text_field"
+  name = "Market code"
+  description = "UK, FR, DE, ES, IT or US"

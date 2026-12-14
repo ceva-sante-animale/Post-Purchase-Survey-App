@@ -1,0 +1,51 @@
+{
+  "heading": "Help us help more cats",
+  "intro": "Three quick questions about your purchase (optional).",
+  "submit": "Send",
+  "error": "Sorry, something went wrong. Please try again.",
+  "thanks_heading": "Thank you!",
+  "thanks_body": "Your answers help us support more cats and their owners.",
+  "motivation": {
+    "label": "What was your main reason for buying FELIWAY?",
+    "options": {
+      "spraying_marking": "Spraying / peeing outside the litter box",
+      "aggression_between_pets": "Fighting or aggression between pets",
+      "multicat_tension": "Tension between my cats",
+      "hiding_anxious": "My cat is hiding or generally anxious",
+      "fireworks_noise": "Fireworks or loud noises",
+      "moving_home": "Moving home or changes at home",
+      "travel": "Travel or car journeys",
+      "vet_visit": "Vet visits",
+      "new_pet": "Introducing a new pet",
+      "scratching": "Scratching furniture",
+      "other": "Other"
+    }
+  },
+  "first_heard": {
+    "label": "Where did you FIRST hear about FELIWAY?",
+    "options": {
+      "vet": "Vet",
+      "vet_staff": "Vet nurse or vet staff",
+      "shelter": "Shelter or rescue centre",
+      "family_friend": "Family or friend",
+      "pet_shop_staff": "Pet shop staff",
+      "internet_search": "Internet search",
+      "amazon": "Amazon",
+      "ai_assistant": "AI assistant (e.g. ChatGPT, Gemini)",
+      "facebook_instagram": "Facebook or Instagram",
+      "tiktok": "TikTok",
+      "youtube": "YouTube",
+      "tv": "TV",
+      "other": "Other"
+    }
+  },
+  "pets": {
+    "label": "Which pets do you have at home?",
+    "options": {
+      "one_cat": "1 cat, no dog",
+      "one_cat_dog": "1 cat and dog(s)",
+      "multi_cat": "2 or more cats, no dog",
+      "multi_cat_dog": "2 or more cats and dog(s)"
+    }
+  }
+}

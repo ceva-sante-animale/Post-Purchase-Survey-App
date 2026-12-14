@@ -1,0 +1,51 @@
+{
+  "heading": "Helfen Sie uns, noch mehr Katzen zu helfen",
+  "intro": "Drei kurze Fragen zu Ihrem Kauf (freiwillig).",
+  "submit": "Absenden",
+  "error": "Leider ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.",
+  "thanks_heading": "Vielen Dank!",
+  "thanks_body": "Ihre Antworten helfen uns, mehr Katzen und ihre Halter zu unterstützen.",
+  "motivation": {
+    "label": "Was war Ihr Hauptgrund für den Kauf von FELIWAY?",
+    "options": {
+      "spraying_marking": "Markieren / Urinieren außerhalb der Katzentoilette",
+      "aggression_between_pets": "Kämpfe oder Aggression zwischen Tieren",
+      "multicat_tension": "Spannungen zwischen meinen Katzen",
+      "hiding_anxious": "Meine Katze versteckt sich oder ist ängstlich",
+      "fireworks_noise": "Feuerwerk oder laute Geräusche",
+      "moving_home": "Umzug oder Veränderungen zu Hause",
+      "travel": "Reisen oder Autofahrten",
+      "vet_visit": "Tierarztbesuche",
+      "new_pet": "Ein neues Tier kommt ins Haus",
+      "scratching": "Kratzen an Möbeln",
+      "other": "Sonstiges"
+    }
+  },
+  "first_heard": {
+    "label": "Wo haben Sie ZUERST von FELIWAY gehört?",
+    "options": {
+      "vet": "Tierarzt",
+      "vet_staff": "Tiermedizinische Fachangestellte / Praxisteam",
+      "shelter": "Tierheim oder Tierschutzverein",
+      "family_friend": "Familie oder Freunde",
+      "pet_shop_staff": "Personal im Zoofachhandel",
+      "internet_search": "Internetsuche",
+      "amazon": "Amazon",
+      "ai_assistant": "KI-Assistent (z. B. ChatGPT, Gemini)",
+      "facebook_instagram": "Facebook oder Instagram",
+      "tiktok": "TikTok",
+      "youtube": "YouTube",
+      "tv": "Fernsehen",
+      "other": "Sonstiges"
+    }
+  },
+  "pets": {
+    "label": "Welche Tiere leben bei Ihnen?",
+    "options": {
+      "one_cat": "1 Katze, kein Hund",
+      "one_cat_dog": "1 Katze und Hund(e)",
+      "multi_cat": "2 oder mehr Katzen, kein Hund",
+      "multi_cat_dog": "2 oder mehr Katzen und Hund(e)"
+    }
+  }
+}
