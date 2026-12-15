@@ -1,10 +1,10 @@
-# FELIWAY survey relay: `npx wrangler deploy`.
-# Secrets (never commit them):
-#   npx wrangler secret put SHOPIFY_API_KEY      app client ID
-#   npx wrangler secret put SHOPIFY_API_SECRET   app client secret
-#   npx wrangler secret put BR_PROJECT_TOKEN     Bloomreach project token
-#   npx wrangler secret put BR_API_KEY_ID        Bloomreach private API key ("track events" only)
-#   npx wrangler secret put BR_API_SECRET
+# FELIWAY survey relay. Production: `npx wrangler deploy`. Staging (dev02): `npx wrangler deploy --env staging`.
+# Secrets, per environment (never commit them):
+#   npx wrangler secret put SHOPIFY_API_KEY [--env staging]      app client ID
+#   npx wrangler secret put SHOPIFY_API_SECRET [--env staging]   app client secret
+#   npx wrangler secret put BR_PROJECT_TOKEN [--env staging]     Bloomreach project token
+#   npx wrangler secret put BR_API_KEY_ID [--env staging]        Bloomreach private API key ("track events" only)
+#   npx wrangler secret put BR_API_SECRET [--env staging]
 # Local runs read the same names from relay/.dev.vars (gitignored).
 name = "feliway-survey-relay"
 main = "src/index.js"
@@ -26,7 +26,14 @@ SHOP_MARKETS = '''
   "feliway.myshopify.com": "FR",
   "feliway-de.myshopify.com": "DE",
   "feliway-es.myshopify.com": "ES",
-  "feliway-it.myshopify.com": "IT",
-  "dev02-eu-ceva.myshopify.com": "DEV"
+  "feliway-it.myshopify.com": "IT"
 }
 '''
+
+[env.staging]
+name = "feliway-survey-relay-staging"
+
+[env.staging.vars]
+BR_BASE_URL = "https://api.ceva.exponea.com"
+MAX_ORDER_AGE_DAYS = "7"
+SHOP_MARKETS = '{"dev02-eu-ceva.myshopify.com": "DEV"}'
