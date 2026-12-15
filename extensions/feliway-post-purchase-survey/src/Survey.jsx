@@ -31,7 +31,7 @@ function Survey() {
   const enabled = Boolean(orderId && /^https:\/\/\S+\/survey$/.test(relayUrl || ''));
   const storageKey = `feliway_survey_${orderId}`;
 
-  // Show the survey once per order (Storage API persists in the buyer's browser).
+  // Show the survey once per order in this browser; the relay also refuses a second answer.
   useEffect(() => {
     if (!enabled) return;
     shopify.storage.read(storageKey).then(
@@ -60,7 +60,8 @@ function Survey() {
           answers,
         }),
       });
-      if (!res.ok) throw new Error(`relay ${res.status}`);
+      // 409: this order already has answers (another tab or device).
+      if (!res.ok && res.status !== 409) throw new Error(`relay ${res.status}`);
       await shopify.storage.write(storageKey, true).catch(() => {});
       setStatus('done');
     } catch (error) {

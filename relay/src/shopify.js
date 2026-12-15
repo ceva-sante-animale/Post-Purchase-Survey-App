@@ -2,6 +2,7 @@ import {jwtVerify} from 'jose';
 import {HttpError} from './validate.js';
 
 export const ADMIN_API_VERSION = '2026-10';
+export const METAFIELD = {namespace: '$app', key: 'feliway_survey'};
 
 // Verifies the checkout session token (HS256, signed with the app secret).
 export async function verifySessionToken(header, env) {
@@ -80,10 +81,47 @@ query SurveyOrder($id: ID!) {
     createdAt
     customer { id numberOfOrders }
     lineItems(first: 50) { nodes { title sku quantity product { id } } }
+    survey: metafield(namespace: "$app", key: "feliway_survey") { id }
   }
 }`;
 
 export async function fetchOrder(shop, token, orderGid) {
   const data = await adminGraphql(shop, token, ORDER_QUERY, {id: orderGid});
   return data.order;
+}
+
+const CLAIM_MUTATION = `#graphql
+mutation ClaimSurvey($metafields: [MetafieldsSetInput!]!) {
+  metafieldsSet(metafields: $metafields) {
+    metafields { id }
+    userErrors { field message code }
+  }
+}`;
+
+// Stores the answers on the order. compareDigest: null only writes when the metafield
+// does not exist yet, so two parallel submissions for one order cannot both pass.
+export async function claimSurvey(shop, token, orderGid, value) {
+  const data = await adminGraphql(shop, token, CLAIM_MUTATION, {
+    metafields: [{ownerId: orderGid, ...METAFIELD, type: 'json', value: JSON.stringify(value), compareDigest: null}],
+  });
+  const errors = data.metafieldsSet.userErrors;
+  if (errors.length) {
+    console.error('metafieldsSet', shop, JSON.stringify(errors));
+    if (errors.some((e) => /STALE|DIGEST/i.test(e.code ?? ''))) throw new HttpError(409, 'already_submitted');
+    throw new HttpError(502, 'shopify_api');
+  }
+}
+
+const RELEASE_MUTATION = `#graphql
+mutation ReleaseSurvey($metafields: [MetafieldIdentifierInput!]!) {
+  metafieldsDelete(metafields: $metafields) { userErrors { field message } }
+}`;
+
+// Undoes claimSurvey so the buyer can retry when Bloomreach did not get the event.
+export async function releaseSurvey(shop, token, orderGid) {
+  try {
+    await adminGraphql(shop, token, RELEASE_MUTATION, {metafields: [{ownerId: orderGid, ...METAFIELD}]});
+  } catch (error) {
+    console.error('release survey', shop, error.code);
+  }
 }

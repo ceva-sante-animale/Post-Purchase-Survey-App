@@ -9,11 +9,18 @@ embedded = true
 include_config_on_deploy = true
 
 [access_scopes]
-# read_orders: the relay reads the order (email, lines).
-scopes = "read_orders"
+# read_orders: the relay reads the order (email, lines). write_orders: it stores the answers on the order.
+scopes = "read_orders,write_orders"
 
 [auth]
 redirect_urls = ["https://shopify.dev/apps/default-app-home/api/auth"]
 
 [webhooks]
 api_version = "2026-10"
+
+# Answers stored on each order; also blocks a second answer for the same order.
+[order.metafields.app.feliway_survey]
+name = "FELIWAY survey answers"
+description = "Post-purchase survey answers sent to Bloomreach (feliway_form)."
+type = "json"
+access.admin = "merchant_read"
