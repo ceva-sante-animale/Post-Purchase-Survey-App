@@ -1,5 +1,5 @@
 // Stable answer codes, the same in every market so Bloomreach reports compare.
-// Keep in sync with extensions/feliway-post-purchase-survey/src/Survey.jsx.
+// Keep in sync with extensions/feliway-post-purchase-survey/src/Survey.jsx (checked by the tests).
 export const SURVEY_VERSION = 'eu_v1';
 export const FORM_NAME = 'What motivated you to buy FELIWAY';
 

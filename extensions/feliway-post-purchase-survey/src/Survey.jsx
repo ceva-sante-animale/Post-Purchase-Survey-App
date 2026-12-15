@@ -7,7 +7,7 @@ export default function extension() {
 }
 
 // Stable answer codes (same in every market). Labels come from /locales.
-// Keep in sync with relay/src/survey.js.
+// Keep in sync with relay/src/survey.js (checked by the relay tests).
 const QUESTIONS = {
   motivation: [
     'spraying_marking', 'aggression_between_pets', 'multicat_tension', 'hiding_anxious',
