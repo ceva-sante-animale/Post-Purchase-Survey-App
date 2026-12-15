@@ -9,7 +9,8 @@ embedded = true
 include_config_on_deploy = true
 
 [access_scopes]
-scopes = ""
+# read_orders: the relay reads the order (email, lines).
+scopes = "read_orders"
 
 [auth]
 redirect_urls = ["https://shopify.dev/apps/default-app-home/api/auth"]
