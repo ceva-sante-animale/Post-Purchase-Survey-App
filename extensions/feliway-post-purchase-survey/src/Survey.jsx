@@ -7,7 +7,7 @@ export default function extension() {
 }
 
 // Stable answer codes (same in every market). Labels come from /locales.
-// Keep these codes identical across markets so Bloomreach reports can be compared.
+// Keep in sync with relay/src/survey.js.
 const QUESTIONS = {
   motivation: [
     'spraying_marking', 'aggression_between_pets', 'multicat_tension', 'hiding_anxious',
@@ -20,55 +20,51 @@ const QUESTIONS = {
   pets: ['one_cat', 'one_cat_dog', 'multi_cat', 'multi_cat_dog'],
 };
 const ORDER = ['motivation', 'first_heard', 'pets'];
-const SURVEY_VERSION = 'eu_v1';
 
 function Survey() {
   const t = (key) => shopify.i18n.translate(key);
   const [answers, setAnswers] = useState({});
   const [status, setStatus] = useState('loading'); // loading | open | sending | done | error | hidden
 
-  // Show the survey only once per order (Storage API persists in the buyer's browser).
-  const orderId = shopify.orderConfirmation?.value?.order?.id;
+  const relayUrl = shopify.settings.value?.relay_url;
+  const orderId = shopify.orderConfirmation.value?.order?.id;
+  const enabled = Boolean(orderId && /^https:\/\/\S+\/survey$/.test(relayUrl || ''));
   const storageKey = `feliway_survey_${orderId}`;
-  useEffect(() => {
-    shopify.storage.read(storageKey).then((done) => setStatus(done ? 'hidden' : 'open'));
-  }, []);
 
-  if (status === 'loading' || status === 'hidden') return null;
-  if (status === 'done') return <s-banner tone="success" heading={t('thanks_heading')}>{t('thanks_body')}</s-banner>;
+  // Show the survey once per order (Storage API persists in the buyer's browser).
+  useEffect(() => {
+    if (!enabled) return;
+    shopify.storage.read(storageKey).then(
+      (done) => setStatus(done ? 'hidden' : 'open'),
+      () => setStatus('open'),
+    );
+  }, [enabled, storageKey]);
+
+  if (!enabled || status === 'loading' || status === 'hidden') return null;
+  if (status === 'done') {
+    return <s-banner tone="success" heading={t('thanks_heading')}>{t('thanks_body')}</s-banner>;
+  }
 
   const complete = ORDER.every((q) => answers[q]);
 
   async function submit() {
     setStatus('sending');
     try {
-      const settings = shopify.settings.value || {};
-      const token = await shopify.sessionToken.get(); // verified by the relay
-      const confirmation = shopify.orderConfirmation.value;
-      const lines = (shopify.lines?.value || []).map((l) => ({
-        title: l.merchandise?.title, sku: l.merchandise?.sku, product_id: l.merchandise?.product?.id, quantity: l.quantity,
-      }));
-      const body = {
-        survey_version: SURVEY_VERSION,
-        market: settings.market || '',
-        language: shopify.localization?.language?.value?.isoCode || '',
-        order_id: confirmation?.order?.id,
-        order_number: confirmation?.number,
-        is_first_order: confirmation?.isFirstOrder ?? null,
-        email: shopify.buyerIdentity?.email?.value || null, // needs protected customer data access
-        products: lines,
-        answers, // {motivation, first_heard, pets} as codes
-      };
-      const res = await fetch(settings.relay_url, {
+      const token = await shopify.sessionToken.get();
+      const res = await fetch(relayUrl, {
         method: 'POST',
         headers: {'Content-Type': 'application/json', Authorization: `Bearer ${token}`},
-        body: JSON.stringify(body),
+        body: JSON.stringify({
+          order_id: orderId,
+          language: shopify.localization.language.value?.isoCode || null,
+          answers,
+        }),
       });
       if (!res.ok) throw new Error(`relay ${res.status}`);
-      await shopify.storage.write(storageKey, true);
+      await shopify.storage.write(storageKey, true).catch(() => {});
       setStatus('done');
-    } catch (e) {
-      console.error(e);
+    } catch (error) {
+      console.error(error);
       setStatus('error');
     }
   }
@@ -82,9 +78,10 @@ function Survey() {
             key={q}
             label={t(`${q}.label`)}
             name={q}
-            onChange={(e) => {
-              const value = e.currentTarget.values?.[0];
-              setAnswers((a) => ({...a, [q]: value}));
+            disabled={status === 'sending'}
+            onChange={(event) => {
+              const value = event.currentTarget.values?.[0];
+              setAnswers((current) => ({...current, [q]: value}));
             }}
           >
             {QUESTIONS[q].map((code) => (
@@ -92,7 +89,7 @@ function Survey() {
             ))}
           </s-choice-list>
         ))}
-        <s-button variant="primary" disabled={!complete || status === 'sending'} loading={status === 'sending'} onClick={submit}>
+        <s-button variant="primary" disabled={!complete} loading={status === 'sending'} onClick={submit}>
           {t('submit')}
         </s-button>
         {status === 'error' && <s-text tone="critical">{t('error')}</s-text>}
