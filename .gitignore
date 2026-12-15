@@ -1,7 +1,11 @@
 node_modules/
+dist/
 .wrangler/
+.shopify/
 __MACOSX/
 .DS_Store
 *.pkg
-.dev.vars
-.env
+.dev.vars*
+.env*
+extensions/*/shopify.d.ts
+extensions/*/manifest.json

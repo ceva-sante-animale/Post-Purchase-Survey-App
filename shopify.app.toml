@@ -1,0 +1,18 @@
+# Extension-only app (no app backend): the Thank you block + the relay in relay/.
+# Run `shopify app config link` once to fill client_id from the app in the Ceva Dev Dashboard org.
+client_id = ""
+name = "FELIWAY post-purchase survey"
+application_url = "https://shopify.dev/apps/default-app-home"
+embedded = true
+
+[build]
+include_config_on_deploy = true
+
+[access_scopes]
+scopes = ""
+
+[auth]
+redirect_urls = ["https://shopify.dev/apps/default-app-home/api/auth"]
+
+[webhooks]
+api_version = "2026-10"

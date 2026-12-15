@@ -1,5 +1,4 @@
-# FELIWAY post-purchase survey – Thank you page block
-api_version = "2025-10"
+api_version = "2026-10"
 
 [[extensions]]
 name = "FELIWAY post-purchase survey"
