@@ -9,6 +9,13 @@ embedded = true
 # read_orders: the survey API reads the order (email, lines). write_orders: it stores the answers on the order.
 scopes = "read_orders,write_orders"
 
+# Servers the Thank you block sends requests to (staging and production survey API).
+[network_access]
+allowed_sources = [
+  "https://feliway-survey-api-staging.feliway-survey-api.workers.dev",
+  "https://feliway-survey-api.feliway-survey-api.workers.dev",
+]
+
 [auth]
 redirect_urls = ["https://shopify.dev/apps/default-app-home/api/auth"]
 
