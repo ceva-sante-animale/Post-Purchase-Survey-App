@@ -1,4 +1,4 @@
-# Extension-only app (no app backend): the Thank you block + the relay in relay/.
+# Extension-only app (no app backend): the Thank you block + the survey API in survey-api/.
 # Run `shopify app config link` once to fill client_id from the app in the Ceva Dev Dashboard org.
 client_id = ""
 name = "FELIWAY post-purchase survey"
@@ -9,7 +9,7 @@ embedded = true
 include_config_on_deploy = true
 
 [access_scopes]
-# read_orders: the relay reads the order (email, lines). write_orders: it stores the answers on the order.
+# read_orders: the survey API reads the order (email, lines). write_orders: it stores the answers on the order.
 scopes = "read_orders,write_orders"
 
 [auth]

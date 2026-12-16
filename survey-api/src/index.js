@@ -1,4 +1,4 @@
-// FELIWAY survey relay (Cloudflare Worker). Keeps the Bloomreach secrets server-side.
+// FELIWAY survey API (Cloudflare Worker). Keeps the Bloomreach secrets server-side.
 // 1. Verifies the Shopify checkout session token and the shop.
 // 2. Validates the answers (fixed codes only).
 // 3. Reads the order from the Admin API: email, products and first order come from Shopify,

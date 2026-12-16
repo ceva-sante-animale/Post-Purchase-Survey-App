@@ -22,7 +22,7 @@ export function normalizeLanguage(value) {
 }
 
 // Only the order ID, the answers and the language come from the browser.
-// Everything else (email, products, first order) is read from Shopify by the relay.
+// Everything else (email, products, first order) is read from Shopify by the survey API.
 export function parseSurvey(raw) {
   if (typeof raw !== 'string' || raw.length > MAX_BODY_BYTES) throw new HttpError(413, 'body_size');
   let body;

@@ -7,7 +7,7 @@ export default function extension() {
 }
 
 // Stable answer codes (same in every market). Labels come from /locales.
-// Keep in sync with relay/src/survey.js (checked by the relay tests).
+// Keep in sync with survey-api/src/survey.js (checked by the survey API tests).
 const QUESTIONS = {
   motivation: [
     'spraying_marking', 'aggression_between_pets', 'multicat_tension', 'hiding_anxious',
@@ -26,12 +26,12 @@ function Survey() {
   const [answers, setAnswers] = useState({});
   const [status, setStatus] = useState('loading'); // loading | open | sending | done | error | hidden
 
-  const relayUrl = shopify.settings.value?.relay_url;
+  const apiUrl = shopify.settings.value?.api_url;
   const orderId = shopify.orderConfirmation.value?.order?.id;
-  const enabled = Boolean(orderId && /^https:\/\/\S+\/survey$/.test(relayUrl || ''));
+  const enabled = Boolean(orderId && /^https:\/\/\S+\/survey$/.test(apiUrl || ''));
   const storageKey = `feliway_survey_${orderId}`;
 
-  // Show the survey once per order in this browser; the relay also refuses a second answer.
+  // Show the survey once per order in this browser; the survey API also refuses a second answer.
   useEffect(() => {
     if (!enabled) return;
     shopify.storage.read(storageKey).then(
@@ -51,7 +51,7 @@ function Survey() {
     setStatus('sending');
     try {
       const token = await shopify.sessionToken.get();
-      const res = await fetch(relayUrl, {
+      const res = await fetch(apiUrl, {
         method: 'POST',
         headers: {'Content-Type': 'application/json', Authorization: `Bearer ${token}`},
         body: JSON.stringify({
@@ -61,7 +61,7 @@ function Survey() {
         }),
       });
       // 409: this order already has answers (another tab or device).
-      if (!res.ok && res.status !== 409) throw new Error(`relay ${res.status}`);
+      if (!res.ok && res.status !== 409) throw new Error(`survey API ${res.status}`);
       await shopify.storage.write(storageKey, true).catch(() => {});
       setStatus('done');
     } catch (error) {

@@ -9,12 +9,12 @@ stable codes in every market so Bloomreach reports compare across US, UK, FR, DE
 | --- | --- |
 | `shopify.app.toml` | Extension-only Shopify app: scopes `read_orders,write_orders`, app-owned order metafield `$app.feliway_survey` |
 | `extensions/feliway-post-purchase-survey/` | Checkout UI extension, target `purchase.thank-you.block.render`, API 2026-10 (Preact + Polaris web components), labels in `locales/` |
-| `relay/` | Cloudflare Worker: checks the request, reads the order from Shopify, stores the answers on the order, sends the `feliway_form` event to Bloomreach |
+| `survey-api/` | Cloudflare Worker: checks the request, reads the order from Shopify, stores the answers on the order, sends the `feliway_form` event to Bloomreach |
 
 ## How a submission works
 
-1. The block sends `{order_id, language, answers}` with a Shopify session token to `POST <relay>/survey`.
-2. The relay verifies the token (HS256, app secret, audience = client ID, expiry) and that the shop is in `SHOP_MARKETS`.
+1. The block sends `{order_id, language, answers}` with a Shopify session token to `POST <survey API>/survey`.
+2. The survey API verifies the token (HS256, app secret, audience = client ID, expiry) and that the shop is in `SHOP_MARKETS`.
 3. It validates the answers against the fixed codes. No free text is accepted.
 4. It reads the order with the Admin API (token from the client credentials grant, cached 24 h):
    email, order name, products, first order. **None of these come from the browser.**
@@ -34,9 +34,9 @@ Secrets (Shopify client secret, Bloomreach keys) only live in the Worker. The an
 4. `npx shopify app deploy` (releases the extension, scopes and the metafield definition).
 5. Install the app on the store (custom distribution / install link from the Dev Dashboard).
 
-### 2. Relay (per environment)
+### 2. Survey API (per environment)
 ```sh
-cd relay
+cd survey-api
 npx wrangler login                       # Ceva Cloudflare account
 npx wrangler secret put SHOPIFY_API_KEY --env staging
 npx wrangler secret put SHOPIFY_API_SECRET --env staging
@@ -50,7 +50,7 @@ Production: same commands without `--env staging`, then `npm run deploy:producti
 
 ### 3. Each store
 Settings → Checkout → Customize → Thank you page → Add app block "FELIWAY post-purchase survey" →
-**Survey relay URL** = `https://<relay host>/survey` → Save. The block renders nothing while the URL is empty or invalid.
+**Survey API URL** = `https://<survey API host>/survey` → Save. The block renders nothing while the URL is empty or invalid.
 
 ## Test (dev02 first)
 - [ ] Place a test order; the survey shows on the Thank you page in the store language.
@@ -68,7 +68,7 @@ Settings → Checkout → Customize → Thank you page → Add app block "FELIWA
 ## Development
 ```sh
 npm install
-npm test                 # relay tests (token, validation, order checks, one answer per order, Bloomreach failure)
-npx shopify app dev      # preview the block; add ?placement-reference=ORDER_STATUS3 to the Thank you page URL
-npm run dev -w relay     # local Worker, secrets from relay/.dev.vars
+npm test                  # survey API tests (token, validation, order checks, one answer per order, Bloomreach failure)
+npx shopify app dev       # preview the block; add ?placement-reference=ORDER_STATUS3 to the Thank you page URL
+npm run dev -w survey-api # local Worker, secrets from survey-api/.dev.vars
 ```

@@ -1,5 +1,5 @@
 {
-  "name": "feliway-survey-relay",
+  "name": "feliway-survey-api",
   "private": true,
   "type": "module",
   "scripts": {

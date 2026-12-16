@@ -2,11 +2,11 @@
   "name": "feliway-post-purchase-survey-app",
   "private": true,
   "license": "UNLICENSED",
-  "workspaces": ["extensions/*", "relay"],
+  "workspaces": ["extensions/*", "survey-api"],
   "scripts": {
     "shopify": "shopify",
     "dev": "shopify app dev",
     "deploy": "shopify app deploy",
-    "test": "npm test -w relay"
+    "test": "npm test -w survey-api"
   }
 }

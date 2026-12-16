@@ -10,17 +10,17 @@ module = "./src/Survey.jsx"
 target = "purchase.thank-you.block.render"
 
 [extensions.capabilities]
-# Sends the answers to the relay. Approve "network access" for the app in the Dev Dashboard.
+# Sends the answers to the survey API. Approve "network access" for the app in the Dev Dashboard.
 network_access = true
 api_access = false
 
 # Set per store in the checkout editor (Thank you page > app block).
 [extensions.settings]
   [[extensions.settings.fields]]
-  key = "relay_url"
+  key = "api_url"
   type = "single_line_text_field"
-  name = "Survey relay URL"
-  description = "https://<relay host>/survey"
+  name = "Survey API URL"
+  description = "https://<survey API host>/survey"
     [[extensions.settings.fields.validations]]
     name = "regex"
     value = "^https://[^\\s]+/survey$"

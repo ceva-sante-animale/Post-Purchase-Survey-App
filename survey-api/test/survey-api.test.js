@@ -27,7 +27,7 @@ async function sessionToken({secret = ENV.SHOPIFY_API_SECRET, aud = ENV.SHOPIFY_
 
 async function post(body, {token, method = 'POST', path = '/survey'} = {}) {
   const auth = token === undefined ? await sessionToken() : token;
-  const request = new Request(`https://relay.test${path}`, {
+  const request = new Request(`https://survey-api.test${path}`, {
     method,
     headers: {'Content-Type': 'application/json', ...(auth ? {Authorization: `Bearer ${auth}`} : {})},
     body: method === 'POST' ? (typeof body === 'string' ? body : JSON.stringify(body)) : undefined,
@@ -93,7 +93,7 @@ afterEach(() => {
 
 const bloomreachCalls = () => calls.filter((c) => c.href.startsWith(ENV.BR_BASE_URL));
 
-describe('relay', () => {
+describe('survey API', () => {
   it('sends the event with order data read from Shopify', async () => {
     const res = await post(validBody());
     assert.equal(res.status, 204);
@@ -205,7 +205,7 @@ describe('relay', () => {
 describe('extension', () => {
   const dir = new URL('../../extensions/feliway-post-purchase-survey/', import.meta.url);
 
-  it('uses the same answer codes as the relay', () => {
+  it('uses the same answer codes as the survey API', () => {
     const source = readFileSync(new URL('src/Survey.jsx', dir), 'utf8');
     const block = /const QUESTIONS = (\{[\s\S]*?\n\});/.exec(source)[1];
     assert.deepEqual(Function(`return ${block}`)(), QUESTIONS);
