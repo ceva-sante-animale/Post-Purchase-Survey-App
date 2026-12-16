@@ -71,4 +71,5 @@ npm install
 npm test                  # survey API tests (token, validation, order checks, one answer per order, Bloomreach failure)
 npx shopify app dev       # preview the block; add ?placement-reference=ORDER_STATUS3 to the Thank you page URL
 npm run dev -w survey-api # local Worker, secrets from survey-api/.dev.vars
+npm run check-store -w survey-api -- dev02-eu-ceva.myshopify.com   # Admin API token + order read for one store
 ```

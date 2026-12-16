@@ -6,7 +6,8 @@
     "dev": "wrangler dev --env staging",
     "deploy:staging": "wrangler deploy --env staging",
     "deploy:production": "wrangler deploy",
-    "test": "node --test"
+    "test": "node --test",
+    "check-store": "node --env-file=.dev.vars scripts/check-store.js"
   },
   "dependencies": {
     "jose": "^6.1.3"
