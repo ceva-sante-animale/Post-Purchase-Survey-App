@@ -28,8 +28,8 @@ Secrets (Shopify client secret, Bloomreach keys) only live in the Worker. The an
 ## Setup
 
 ### 1. Shopify app (once)
-1. Create the app in the **Ceva** Dev Dashboard organization (the stores must be in the same organization, or the client credentials grant fails with `shop_not_permitted`).
-2. `npm install`, then `npx shopify app config link` (fills `client_id`).
+1. The app "FELIWAY post-purchase survey" lives in the **Ceva Santé Animale SA** Dev Dashboard organization (`client_id` in `shopify.app.toml`). The stores must be in the same organization, or the client credentials grant fails with `shop_not_permitted`.
+2. `npm install`.
 3. Dev Dashboard → the app → API access: approve **network access** for the extension, and **protected customer data** (Level 2: email), needed to read the order email.
 4. `npx shopify app deploy` (releases the extension, scopes and the metafield definition).
 5. Install the app on the store (custom distribution / install link from the Dev Dashboard).

@@ -3,6 +3,7 @@ api_version = "2026-10"
 [[extensions]]
 name = "FELIWAY post-purchase survey"
 handle = "feliway-post-purchase-survey"
+uid = "34027691-ec72-277b-0e91-274045b5583f35653d82"
 type = "ui_extension"
 
 [[extensions.targeting]]

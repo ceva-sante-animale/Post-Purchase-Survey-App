@@ -1,12 +1,9 @@
 # Extension-only app (no app backend): the Thank you block + the survey API in survey-api/.
-# Run `shopify app config link` once to fill client_id from the app in the Ceva Dev Dashboard org.
-client_id = ""
+# App "FELIWAY post-purchase survey" in the Ceva Santé Animale SA Dev Dashboard organization.
+client_id = "8e0ce550d34e87e8947db85e63fb16a6"
 name = "FELIWAY post-purchase survey"
 application_url = "https://shopify.dev/apps/default-app-home"
 embedded = true
-
-[build]
-include_config_on_deploy = true
 
 [access_scopes]
 # read_orders: the survey API reads the order (email, lines). write_orders: it stores the answers on the order.
