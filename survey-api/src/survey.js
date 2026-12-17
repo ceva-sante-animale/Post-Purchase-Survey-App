@@ -14,5 +14,3 @@ export const QUESTIONS = {
   ],
   pets: ['one_cat', 'one_cat_dog', 'multi_cat', 'multi_cat_dog'],
 };
-
-export const LANGUAGES = ['en', 'fr', 'de', 'es', 'it'];

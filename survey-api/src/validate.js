@@ -1,4 +1,4 @@
-import {LANGUAGES, QUESTIONS} from './survey.js';
+import {QUESTIONS} from './survey.js';
 
 export const MAX_BODY_BYTES = 2048;
 
@@ -16,9 +16,11 @@ export function toOrderGid(value) {
   return match ? `gid://shopify/Order/${match[1]}` : null;
 }
 
+// Full checkout locale as Shopify gives it (en, en-FR, fr-CA...): needed per market in Bloomreach.
 export function normalizeLanguage(value) {
-  const code = String(value ?? '').slice(0, 2).toLowerCase();
-  return LANGUAGES.includes(code) ? code : null;
+  const match = /^([a-z]{2,3})(?:-([a-z]{2}|\d{3}))?$/i.exec(String(value ?? ''));
+  if (!match) return null;
+  return match[2] ? `${match[1].toLowerCase()}-${match[2].toUpperCase()}` : match[1].toLowerCase();
 }
 
 // Only the order ID, the answers and the language come from the browser.
