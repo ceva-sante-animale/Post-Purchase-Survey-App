@@ -17,7 +17,8 @@ export async function verifySessionToken(header, env) {
     });
     const shop = new URL(String(payload.dest).replace(/^(?!https?:\/\/)/, 'https://')).hostname;
     return {shop, customerGid: typeof payload.sub === 'string' ? payload.sub : null};
-  } catch {
+  } catch (error) {
+    console.warn('session token', error?.code, error?.claim ?? '');
     throw new HttpError(401, 'token');
   }
 }
