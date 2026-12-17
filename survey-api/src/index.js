@@ -80,6 +80,7 @@ export async function handleSurvey(request, env) {
           title: line.title,
           sku: line.sku,
           quantity: line.quantity,
+          product_id: line.product?.id ?? null,
         })),
         ...answers,
       },

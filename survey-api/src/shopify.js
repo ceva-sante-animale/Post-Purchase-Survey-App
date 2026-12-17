@@ -81,7 +81,7 @@ query SurveyOrder($id: ID!) {
     email
     createdAt
     customer { id numberOfOrders }
-    lineItems(first: 50) { nodes { title sku quantity } }
+    lineItems(first: 50) { nodes { title sku quantity product { id } } }
     survey: metafield(namespace: "$app", key: "feliway_survey") { id }
   }
 }`;

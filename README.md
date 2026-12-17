@@ -7,7 +7,7 @@ stable codes in every market so Bloomreach reports compare across US, UK, FR, DE
 
 | Path | What |
 | --- | --- |
-| `shopify.app.toml` | Extension-only Shopify app: scopes `read_customers,read_orders,write_orders`, app-owned order metafield `$app.feliway_survey` |
+| `shopify.app.toml` | Extension-only Shopify app: scopes `read_customers,read_orders,read_products,write_orders`, app-owned order metafield `$app.feliway_survey` |
 | `extensions/feliway-post-purchase-survey/` | Checkout UI extension, target `purchase.thank-you.block.render`, API 2026-10 (Preact + Polaris web components), labels in `locales/` |
 | `survey-api/` | Cloudflare Worker: checks the request, reads the order from Shopify, stores the answers on the order, sends the `feliway_form` event to Bloomreach |
 

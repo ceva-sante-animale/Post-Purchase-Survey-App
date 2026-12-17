@@ -4,6 +4,7 @@ import {afterEach, beforeEach, describe, it} from 'node:test';
 import {SignJWT} from 'jose';
 import worker from '../src/index.js';
 import {clearTokenCache} from '../src/shopify.js';
+import {normalizeLanguage} from '../src/validate.js';
 import {QUESTIONS} from '../src/survey.js';
 
 const SHOP = 'dev02-eu-ceva.myshopify.com';
@@ -49,7 +50,7 @@ async function fakeFetch(url, init = {}) {
   calls.push({href, body, headers: init.headers});
   const json = (data, status = 200) => new Response(JSON.stringify(data), {status, headers: {'Content-Type': 'application/json'}});
 
-  if (href.endsWith('/admin/oauth/access_token')) return json({access_token: 'admin-token', scope: 'read_customers,read_orders,write_orders', expires_in: 86399});
+  if (href.endsWith('/admin/oauth/access_token')) return json({access_token: 'admin-token', scope: 'read_customers,read_orders,read_products,write_orders', expires_in: 86399});
   if (href.includes('/admin/api/')) {
     if (body.query.includes('SurveyOrder')) return json({data: {order: order && {...order, survey: metafieldExists ? {id: 'gid://shopify/Metafield/1'} : null}}});
     if (body.query.includes('ClaimSurvey')) {
@@ -79,7 +80,7 @@ beforeEach(() => {
     email: 'Buyer@Example.com',
     createdAt: new Date().toISOString(),
     customer: {id: 'gid://shopify/Customer/9', numberOfOrders: '1'},
-    lineItems: {nodes: [{title: 'FELIWAY Optimum', sku: 'FW-1', quantity: 2}]},
+    lineItems: {nodes: [{title: 'FELIWAY Optimum', sku: 'FW-1', quantity: 2, product: {id: 'gid://shopify/Product/5'}}]},
   };
   clearTokenCache();
   globalThis.fetch = fakeFetch;
@@ -102,11 +103,11 @@ describe('survey API', () => {
     assert.deepEqual(event.customer_ids, {email_id: 'buyer@example.com'});
     assert.equal(event.event_type, 'feliway_form');
     assert.equal(event.properties.market, 'DEV');
-    assert.equal(event.properties.language, 'en');
+    assert.equal(event.properties.language, 'en-GB');
     assert.equal(event.properties.order_id, ORDER_GID);
     assert.equal(event.properties.order_number, '#1001');
     assert.equal(event.properties.is_first_order, true);
-    assert.equal(event.properties.products[0].sku, 'FW-1');
+    assert.deepEqual(event.properties.products, [{title: 'FELIWAY Optimum', sku: 'FW-1', quantity: 2, product_id: 'gid://shopify/Product/5'}]);
     assert.equal(event.properties.motivation, 'travel');
     const lookup = calls.find((c) => c.body?.query?.includes('SurveyOrder'));
     assert.equal(lookup.body.variables.id, ORDER_GID);
@@ -199,6 +200,16 @@ describe('survey API', () => {
     metafieldExists = false;
     await post(validBody());
     assert.equal(calls.filter((c) => c.href.endsWith('/admin/oauth/access_token')).length, 1);
+  });
+});
+
+describe('language', () => {
+  it('keeps the full checkout locale and drops anything else', () => {
+    assert.equal(normalizeLanguage('en-FR'), 'en-FR');
+    assert.equal(normalizeLanguage('fr-ca'), 'fr-CA');
+    assert.equal(normalizeLanguage('de'), 'de');
+    assert.equal(normalizeLanguage('es-419'), 'es-419');
+    for (const bad of ['', null, 'english', 'en_FR', 'en-FR<script>', 'x']) assert.equal(normalizeLanguage(bad), null);
   });
 });
 
