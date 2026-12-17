@@ -49,7 +49,7 @@ async function fakeFetch(url, init = {}) {
   calls.push({href, body, headers: init.headers});
   const json = (data, status = 200) => new Response(JSON.stringify(data), {status, headers: {'Content-Type': 'application/json'}});
 
-  if (href.endsWith('/admin/oauth/access_token')) return json({access_token: 'admin-token', scope: 'read_orders,write_orders', expires_in: 86399});
+  if (href.endsWith('/admin/oauth/access_token')) return json({access_token: 'admin-token', scope: 'read_customers,read_orders,write_orders', expires_in: 86399});
   if (href.includes('/admin/api/')) {
     if (body.query.includes('SurveyOrder')) return json({data: {order: order && {...order, survey: metafieldExists ? {id: 'gid://shopify/Metafield/1'} : null}}});
     if (body.query.includes('ClaimSurvey')) {
@@ -79,7 +79,7 @@ beforeEach(() => {
     email: 'Buyer@Example.com',
     createdAt: new Date().toISOString(),
     customer: {id: 'gid://shopify/Customer/9', numberOfOrders: '1'},
-    lineItems: {nodes: [{title: 'FELIWAY Optimum', sku: 'FW-1', quantity: 2, product: {id: 'gid://shopify/Product/5'}}]},
+    lineItems: {nodes: [{title: 'FELIWAY Optimum', sku: 'FW-1', quantity: 2}]},
   };
   clearTokenCache();
   globalThis.fetch = fakeFetch;

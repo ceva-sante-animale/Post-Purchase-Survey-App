@@ -7,7 +7,8 @@ embedded = true
 
 [access_scopes]
 # read_orders: the survey API reads the order (email, lines). write_orders: it stores the answers on the order.
-scopes = "read_orders,write_orders"
+# read_customers: it checks the order belongs to the logged-in customer and whether it is their first order.
+scopes = "read_customers,read_orders,write_orders"
 
 # Servers the Thank you block sends requests to (staging and production survey API).
 [network_access]

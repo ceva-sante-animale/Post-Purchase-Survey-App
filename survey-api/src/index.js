@@ -79,7 +79,6 @@ export async function handleSurvey(request, env) {
         products: order.lineItems.nodes.map((line) => ({
           title: line.title,
           sku: line.sku,
-          product_id: line.product?.id ?? null,
           quantity: line.quantity,
         })),
         ...answers,
